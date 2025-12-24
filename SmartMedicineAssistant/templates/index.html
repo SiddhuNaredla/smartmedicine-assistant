@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-lg p-4">
+    <h3 class="text-primary mb-3">Upload Prescription & Medicine Strip</h3>
+
+    <form action="/process" method="POST" enctype="multipart/form-data">
+
+        <label class="fw-bold">Handwritten Prescription Image *</label>
+        <input type="file" name="prescription" class="form-control mb-3" accept="image/*" required>
+
+        <label class="fw-bold">Medicine Strip (Optional)</label>
+        <input type="file" name="medicine" class="form-control mb-4" accept="image/*">
+
+        <button class="btn btn-primary btn-lg">Process</button>
+    </form>
+</div>
+
+{% endblock %}

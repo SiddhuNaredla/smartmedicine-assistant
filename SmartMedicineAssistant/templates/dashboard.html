@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-lg p-4">
+    <h3 class="text-primary fw-bold">System Dashboard</h3>
+    <p>This dashboard visualizes system accuracy, usage, and OCR performance.</p>
+
+    <canvas id="dashboardChart" width="400" height="200"></canvas>
+
+    <script>
+    const dash = document.getElementById('dashboardChart');
+    new Chart(dash, {
+        type: 'line',
+        data: {
+            labels: ['Run 1', 'Run 2', 'Run 3', 'Run 4', 'Run 5'],
+            datasets: [{
+                label: 'OCR Accuracy (%)',
+                data: [85, 88, 90, 92, 95],
+                borderColor: '#2563eb',
+                tension: 0.4
+            }]
+        }
+    });
+    </script>
+</div>
+
+{% endblock %}
